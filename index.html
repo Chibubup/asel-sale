@@ -73,6 +73,11 @@
       }
     } catch (_) {}
   });
+  // Điện thoại (cạnh ngắn < 600px): khóa màn hình dọc (Android). iPad / Galaxy Fold mở ra vẫn xoay được.
+  // iPhone không cho khóa bằng web → app tự hiện màn "Xoay dọc điện thoại".
+  function lockRot() { try { var o = screen.orientation; if (!o || !o.lock) return;
+    if (Math.min(screen.width, screen.height) < 600) o.lock('portrait').catch(function () {}); else if (o.unlock) o.unlock(); } catch (_) {} }
+  lockRot(); window.addEventListener('resize', lockRot);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 </script>
 </body>
