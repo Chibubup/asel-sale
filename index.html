@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ASEL Sale</title>
 <meta name="description" content="ASEL Pipeline Smarthome – quản lý hồ sơ bán hàng">
-<meta name="theme-color" content="#F9F9F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,9 +17,9 @@
 <meta name="color-scheme" content="light dark">
 <style>
   /* nền trùng màu thanh trên / menu đáy của app để phần tai thỏ & vạch vuốt liền mạch */
-  html, body { margin: 0; height: 100%; background: #F9F9F9; overflow: hidden; } /* 08/12/2026: tone iOS – trùng thanh đầu app */
+  html, body { margin: 0; height: 100%; background: #F2F2F7; overflow: hidden; } /* 08/12/2026: tone iOS – trùng thanh đầu app */
   /* KHÔNG dùng status-bar "black-translucent": iPhone tính thiếu chiều cao (lộ dải trắng ở đáy) và chừa tai thỏ 2 lần */
-  @media (prefers-color-scheme: dark) { html, body { background: #1C1C1E; } #splash { background: #000000 !important; color: #98989F !important; } }
+  @media (prefers-color-scheme: dark) { html, body { background: #000000; } #splash { background: #000000 !important; color: #98989F !important; } }
   #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; box-sizing: border-box; background: inherit;
          padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
   /* đáy: app tự chừa vạch vuốt (nhận số đo sab qua tin nhắn) để menu đáy nằm sát như WhatsApp */
