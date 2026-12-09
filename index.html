@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ASEL Sale</title>
 <meta name="description" content="ASEL Pipeline Smarthome – quản lý hồ sơ bán hàng">
-<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000"> <!-- 09/12/2026 bản 142: app chỉ giao diện tối -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,10 +13,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ASEL Sale">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <style>
   /* nền trùng màu thanh trên / menu đáy của app để phần tai thỏ & vạch vuốt liền mạch */
-  html, body { margin: 0; height: 100%; background: #F2F2F7; overflow: hidden; } /* 08/12/2026: tone iOS – trùng thanh đầu app */
+  html, body { margin: 0; height: 100%; background: #000000; overflow: hidden; } /* 08/12/2026: tone iOS – trùng thanh đầu app */
   /* KHÔNG dùng status-bar "black-translucent": iPhone tính thiếu chiều cao (lộ dải trắng ở đáy) và chừa tai thỏ 2 lần */
   @media (prefers-color-scheme: dark) { html, body { background: #000000; } #splash { background: #000000 !important; color: #98989F !important; } }
   #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; box-sizing: border-box; background: inherit;
@@ -25,8 +24,8 @@
   /* đáy: app tự chừa vạch vuốt (nhận số đo sab qua tin nhắn) để menu đáy nằm sát như WhatsApp */
   #sa { position: fixed; left: 0; bottom: 0; width: 1px; height: env(safe-area-inset-bottom, 0px); visibility: hidden; pointer-events: none; }
   #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 18px; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #667781;
-            background: #ffffff; transition: opacity .35s; z-index: 2; }
+            gap: 18px; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #98989F;
+            background: #000000; transition: opacity .35s; z-index: 2; }
   #splash img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 24px rgba(11,20,26,.18); }
   #splash .dot { width: 34px; height: 4px; border-radius: 4px; background: #d1e7e2; overflow: hidden; position: relative; }
   #splash .dot::after { content: ""; position: absolute; inset: 0; width: 40%; background: #008069; border-radius: 4px;
