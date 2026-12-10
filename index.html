@@ -52,9 +52,20 @@
   function showOffline() { document.getElementById('loading').style.display = 'none'; document.getElementById('offline').style.display = 'block'; }
   if (!navigator.onLine) { showOffline(); }
   else {
-    frame.addEventListener('load', function () { setTimeout(function () { splash.classList.add('hide'); }, 250); });
-    frame.src = GAS + location.search;
-    setTimeout(function () { splash.classList.add('hide'); }, 15000);
+    // 10/12/2026: Google đôi khi treo 2 phút rồi báo DEADLINE_EXCEEDED (~1/4 lần mở). App Google gửi tin 'get' ngay khi chạy;
+    // sau 15 giây chưa nhận được tin đó thì tự mở lại khung (tối đa 5 lần), rồi mới hiện nút Thử lại.
+    var alive = false, tries = 0, wd = null;
+    function load() {
+      tries++; alive = false;
+      frame.src = GAS + (location.search || '?') + (location.search ? '&' : '') + '_t=' + Date.now();
+      clearTimeout(wd); wd = setTimeout(function () {
+        if (alive) return;
+        if (tries < 6) { splash.classList.remove('hide'); load(); }
+        else { splash.classList.remove('hide'); showOffline(); document.getElementById('offline').firstChild.textContent = 'Máy chủ Google đang chậm. Bấm Thử lại sau ít phút.'; }
+      }, 15000);
+    }
+    window.addEventListener('message', function (e) { if (/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin) && e.data && e.data.asel) { alive = true; splash.classList.add('hide'); } });
+    load();
   }
   window.addEventListener('online', function () { if (!frame.src) location.reload(); });
   // Giữ hộ mã đăng nhập cho app Google (iPhone xóa bộ nhớ của khung Google mỗi lần tắt app).
